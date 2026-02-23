@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Login Dashboard</title>
+<style>
+:root {
+--primary-glow: #00ffcc;
+--card-bg: rgba(15, 15, 15, 0.6);
+}
+
+body {
+background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1920');
+background-size: cover;
+background-attachment: fixed;
+background-position: center;
+color: #fff;
+font-family: 'Segoe UI', Roboto, sans-serif;
+margin: 0;
+padding: 20px;
+}
+
+body::before {
+content: "";
+position: fixed;
+top: 0; left: 0; right: 0; bottom: 0;
+background: rgba(0, 0, 0, 0.15);
+z-index: -1;
+}
+
+/* --- HEADER --- */
+/* --- BOX JUDUL (TETAP DIAM) --- */
+.header {
+    background: linear-gradient(180deg, rgba(0, 77, 77, 0.95), rgba(0, 128, 128, 0.95));
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    border: 3px solid var(--primary-glow);
+    border-radius: 8px;
+    box-shadow: 0 8px 0 0 rgba(0, 60, 60, 1);
+    transition: all 0.1s ease;
+    cursor: pointer;
+    user-select: none;
+    position: sticky;
+    top: 20px;
+    z-index: 1000;
+    margin-bottom: 30px;
+    
+    /* Tambahkan ini supaya teks tidak lari keluar box */
+    overflow: hidden; 
+    white-space: nowrap;
+}
+
+/* --- TULISANNYA SAJA (YANG BERGERAK) --- */
+.text-animasi {
+    display: inline-block;
+    animation: jalanKiriKanan 3s ease-in-out infinite alternate;
+}
+
+@keyframes jalanKiriKanan {
+    from {
+        transform: translateX(-30%);
+    }
+    to {
+        transform: translateX(50%);
+    }
+}
+
+/* Tetap pertahankan efek klik kamu */
+.header:active {
+    box-shadow: 0 2px 0 0 rgba(0, 60, 60, 1);
+    transform: translateY(6px);
+}
+
+/* --- LAYOUT UTAMA --- */
+.main-layout {
+display: flex;
+gap: 30px;
+max-width: 1600px;
+margin: 0 auto;
+align-items: flex-start;
+}
+
+/* --- KIRI: GRID DATA LOGIN (18 TABEL) --- */
+.container {
+flex: 3;
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+gap: 30px;
+}
+
+/* --- KANAN: PANEL LINK (15 LINK) --- */
+.side-link-panel {
+flex: 1.2;
+min-width: 500px;
+background: var(--card-bg);
+backdrop-filter: blur(10px);
+border: 3px solid var(--primary-glow);
+border-radius: 12px;
+padding: 20px;
+position: sticky;
+top: 100px;
+box-shadow: 0 0 30px rgba(0, 255, 204, 0.5);
+}
+
+@media (max-width: 1200px) {
+.main-layout { flex-direction: column; }
+.side-link-panel { width: 100%; min-width: unset; position: relative; top: 0; order: -1; margin-bottom: 20px;}
+}
+
+/* --- STYLE UMUM --- */
+/* Gunakan selector yang dipakai oleh semua card agar tidak hilang */
+.card, .card-link {
+    background: rgba(0, 0, 0, 0.6) !important; /* Transparan gelap */
+    border: 2px solid #00ffcc; /* Warna neon cyan */
+    box-shadow: 0 0 10px #00ffcc, inset 0 0 5px #00ffcc; /* Glow luar & dalam */
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+    display: block; /* Memastikan card tetap tampil */
+    visibility: visible;
+}
+
+/* Supaya tulisan di dalamnya tetap terbaca */
+.card *, .card-link * {
+    color: #fff;
+}
+
+.card:hover {
+transform: translateY(-5px);
+border-color: var(--primary-glow);
+box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+}
+
+.card-title, .link-header {
+background: rgba(0, 255, 204, 0.1);
+text-align: center;
+font-weight: bold;
+padding: 10px;
+border: 1px solid var(--primary-glow);
+border-radius: 8px;
+color: var(--primary-glow);
+font-size: 20px;
+letter-spacing: 1px;
+margin-bottom: 15px;
+text-transform: uppercase;
+box-shadow: 0 0 10px #00ffcc, 
+                inset 0 0 5px #00ffcc !important;
+}
+
+table { width: 100%; border-collapse: collapse; }
+td { padding: 3px 5px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+/* Cari class .label di dalam kode CSS kamu dan ubah/tambah menjadi seperti ini */
+.label {
+width: 35px;             /* Lebar kolom label ditambah sedikit agar ada ruang */
+font-weight: 800;
+color: #ffffff;
+font-size: 10px;
+text-transform: uppercase;
+padding-left: 15px;      /* INI KUNCINYA: Memberikan jarak dari pinggir kiri kartu */
+text-align: left;        /* Memastikan teks tetap rata kiri tapi sudah bergeser ke tengah */
+}
+.input-wrapper { display: flex; gap: 5px; }
+
+.input-field {
+background: rgba(255, 255, 255, 0.1);
+border: 1px solid rgba(255, 255, 255, 0.3);
+border-radius: 4px;
+color: #FFFFFF;
+width: 100%;
+padding: 5px 8px;
+font-family: 'Consolas', monospace;
+font-size: 13px;
+outline: none;
+}
+
+.btn-copy {
+background: var(--primary-glow);
+border: none;
+border-radius: 4px;
+color: #000;
+font-size: 10px;
+font-weight: bold;
+padding: 5px 10px;
+cursor: pointer;
+text-transform: uppercase;
+transition: all 0.2s;
+}
+
+.btn-copy:hover { filter: brightness(1.2); box-shadow: 0 0 10px var(--primary-glow); }
+.link-url { color: var(--primary-glow); text-decoration: none; font-size: 13px; font-style: italic; }
+.link-label { font-weight: bold; font-size: 12px; color: #fff; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <span class="text-animasi">💥 DATA LOGIN KRIBO 💥</span>
+</div>
+
+<div class="main-layout">
+<div class="container">
+<div class="card"><div class="card-title">GOOGLE DRIVE</div>
+<table><tr><td class="label">Gmail</td><td><div class="input-wrapper"><input type="text" class="input-field" value="fahmirizki8484@gmail.com" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr>
+<tr><td class="label">Pass</td><td><div class="input-wrapper"><input type="text" class="input-field" value="CutiMerit2026" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr></table></div>
+
+<div class="card"><div class="card-title">ADMIN IDN</div>
+<table><tr><td class="label">Gmail</td><td><div class="input-wrapper"><input type="text" class="input-field" value="vyoaafahmirizki" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr>
+<tr><td class="label">Pass</td><td><div class="input-wrapper"><input type="text" class="input-field" value="H4r12yp0Tte!2" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr></table></div>
+
+<div class="card"><div class="card-title">AKUN BK</div>
+<table><tr><td class="label">Gmail</td><td><div class="input-wrapper"><input type="text" class="input-field" value="fahmirizki8484@gmail.com" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr>
+<tr><td class="label">Pass</td><td><div class="input-wrapper"><input type="text" class="input-field" value="5f4ee4e6" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr></table></div>
+
+<div class="card"><div class="card-title">POWER WD</div>
+<table><tr><td class="label">Gmail</td><td><div class="input-wrapper"><input type="text" class="input-field" value="FAHMIRIZKI" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr>
+<tr><td class="label">Pass</td><td><div class="input-wrapper"><input type="text" class="input-field" value="CutiIndo@2025" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr></table></div>
+
+<div class="card"><div class="card-title">ZONAMIN</div>
+<table><tr><td class="label">Gmail</td><td><div class="input-wrapper"><input type="text" class="input-field" value="fahmirizki8484@gmail.com" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr>
+<tr><td class="label">Pass</td><td><div class="input-wrapper"><input type="text" class="input-field" value="123123" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr></table></div>
+
+<div class="card"><div class="card-title">QRIS MINERAPAY</div>
+<table><tr><td class="label">Gmail</td><td><div class="input-wrapper"><input type="text" class="input-field" value="ziaminerapay@gmail.com" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr>
+<tr><td class="label">Pass</td><td><div class="input-wrapper"><input type="text" class="input-field" value="^&*Kel4bang^&*" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr></table></div>
+
+<div class="card"><div class="card-title">QRIS ORIONPAY</div>
+<table><tr><td class="label">Gmail</td><td><div class="input-wrapper"><input type="text" class="input-field" value="ziaminerapay@gmail.com" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr>
+<tr><td class="label">Pass</td><td><div class="input-wrapper"><input type="text" class="input-field" value="cH8TrO9rutR2cH#" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr></table></div>
+
+<div class="card"><div class="card-title">QRIS PAY2MIH</div>
+<table><tr><td class="label">Gmail</td><td><div class="input-wrapper"><input type="text" class="input-field" value="fahmirizki8484@gmail.com" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr>
+<tr><td class="label">Pass</td><td><div class="input-wrapper"><input type="text" class="input-field" value="Fahmi12345!" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr></table></div>
+
+<div class="card"><div class="card-title">QRIS VIP</div>
+<table><tr><td class="label">Gmail</td><td><div class="input-wrapper"><input type="text" class="input-field" value="ZIACSLINE1" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr>
+<tr><td class="label">Pass</td><td><div class="input-wrapper"><input type="text" class="input-field" value="z14z14T0g3L" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr></table></div>
+
+<div class="card"><div class="card-title">ZONAMIAN EXPORT DATA</div>
+<table><tr><td class="label">Gmail</td><td><div class="input-wrapper"><input type="text" class="input-field" value="fahmirizki8484@gmail.com" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr>
+<tr><td class="label">Pass</td><td><div class="input-wrapper"><input type="text" class="input-field" value="123123" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr></table></div>
+
+<div class="card"><div class="card-title">LIVECHAT MASTER</div>
+<table><tr><td class="label">Gmail</td><td><div class="input-wrapper"><input type="text" class="input-field" value="ziatogel88@gmail.com" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr>
+<tr><td class="label">Pass</td><td><div class="input-wrapper"><input type="text" class="input-field" value="aCRm(OM@m(jHKc1f!RS*4y$K" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr></table></div>
+
+<div class="card"><div class="card-title">CADANGAN 1</div>
+<table><tr><td class="label">Gmail</td><td><div class="input-wrapper"><input type="text" class="input-field" value="XXXXXXX 1" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr>
+<tr><td class="label">Pass</td><td><div class="input-wrapper"><input type="text" class="input-field" value="secret123" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr></table></div>
+
+<div class="card"><div class="card-title">CADANGAN 2</div>
+<table><tr><td class="label">Gmail</td><td><div class="input-wrapper"><input type="text" class="input-field" value="XXXXXXX 2" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr>
+<tr><td class="label">Pass</td><td><div class="input-wrapper"><input type="text" class="input-field" value="secret123" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr></table></div>
+
+<div class="card"><div class="card-title">CADANGAN 3</div>
+<table><tr><td class="label">Gmail</td><td><div class="input-wrapper"><input type="text" class="input-field" value="XXXXXXX 3" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr>
+<tr><td class="label">Pass</td><td><div class="input-wrapper"><input type="text" class="input-field" value="secret123" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr></table></div>
+
+<div class="card"><div class="card-title">CADANGAN 4</div>
+<table><tr><td class="label">Gmail</td><td><div class="input-wrapper"><input type="text" class="input-field" value="XXXXXXX 4" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr>
+<tr><td class="label">Pass</td><td><div class="input-wrapper"><input type="text" class="input-field" value="secret123" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr></table></div>
+
+<div class="card"><div class="card-title">CADANGAN 5</div>
+<table><tr><td class="label">Gmail</td><td><div class="input-wrapper"><input type="text" class="input-field" value="XXXXXXX 5" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr>
+<tr><td class="label">Pass</td><td><div class="input-wrapper"><input type="text" class="input-field" value="secret123" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr></table></div>
+
+<div class="card"><div class="card-title">CADANGAN 6</div>
+<table><tr><td class="label">Gmail</td><td><div class="input-wrapper"><input type="text" class="input-field" value="XXXXXXX 6" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr>
+<tr><td class="label">Pass</td><td><div class="input-wrapper"><input type="text" class="input-field" value="secret123" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr></table></div>
+
+<div class="card"><div class="card-title">CADANGAN 7</div>
+<table><tr><td class="label">Gmail</td><td><div class="input-wrapper"><input type="text" class="input-field" value="XXXXXXX 7" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr>
+<tr><td class="label">Pass</td><td><div class="input-wrapper"><input type="text" class="input-field" value="secret123" readonly><button class="btn-copy" onclick="copy(this)">Copy</button></div></td></tr></table></div>
+</div>
+
+<div class="side-link-panel">
+<div class="link-header">LINK</div>
+<table class="link-table">
+<tr><td class="link-label">Link Admin</td><td><a href="#" class="link-url">http://agwl9.suksesbogil.com/?passkey=pUtXKgEtPZYE2Ut</a></td><td style="text-align: right;"><div class="input-wrapper" style="justify-content: flex-end;"><input type="hidden" class="input-field" value="URL_1"><button class="btn-copy" onclick="copy(this)">COPY</button></div></td></tr>
+<tr><td class="link-label">Link BK</td><td><a href="#" class="link-url">https://bk.augipt.com/ziatogel</a></td><td style="text-align: right;"><div class="input-wrapper" style="justify-content: flex-end;"><input type="hidden" class="input-field" value="URL_2"><button class="btn-copy" onclick="copy(this)">COPY</button></div></td></tr>
+<tr><td class="link-label">Link POWER WD</td><td><a href="#" class="link-url">admin.ziasmb.com</a></td><td style="text-align: right;"><div class="input-wrapper" style="justify-content: flex-end;"><input type="hidden" class="input-field" value="URL_3"><button class="btn-copy" onclick="copy(this)">COPY</button></div></td></tr>
+<tr><td class="link-label">Link ZONAMAIN</td><td><a href="#" class="link-url">https://smbaz8.zonamain.com</a></td><td style="text-align: right;"><div class="input-wrapper" style="justify-content: flex-end;"><input type="hidden" class="input-field" value="URL_4"><button class="btn-copy" onclick="copy(this)">COPY</button></div></td></tr>
+<tr><td class="link-label">Link MINERAPAY</td><td><a href="#" class="link-url">https://backoffice.minerapay.com/</a></td><td style="text-align: right;"><div class="input-wrapper" style="justify-content: flex-end;"><input type="hidden" class="input-field" value="URL_5"><button class="btn-copy" onclick="copy(this)">COPY</button></div></td></tr>
+<tr><td class="link-label">Link PAY2MIH</td><td><a href="#" class="link-url">https://leonpayy.com/dashboard</a></td><td style="text-align: right;"><div class="input-wrapper" style="justify-content: flex-end;"><input type="hidden" class="input-field" value="URL_6"><button class="btn-copy" onclick="copy(this)">COPY</button></div></td></tr>
+<tr><td class="link-label">Link ORIONPAY</td><td><a href="#" class="link-url">https://manage.orionpay.com/auth/login</a></td><td style="text-align: right;"><div class="input-wrapper" style="justify-content: flex-end;"><input type="hidden" class="input-field" value="URL_7"><button class="btn-copy" onclick="copy(this)">COPY</button></div></td></tr>
+<tr><td class="link-label">Link VIP</td><td><a href="#" class="link-url">https://panel.otomatis.vip/ziatogel/#/login</a></td><td style="text-align: right;"><div class="input-wrapper" style="justify-content: flex-end;"><input type="hidden" class="input-field" value="URL_8"><button class="btn-copy" onclick="copy(this)">COPY</button></div></td></tr>
+<tr><td class="link-label">Link ZONAMAIN EXPORT</td><td><a href="#" class="link-url">https://smbaz8.bottifire.com/</a></td><td style="text-align: right;"><div class="input-wrapper" style="justify-content: flex-end;"><input type="hidden" class="input-field" value="URL_9"><button class="btn-copy" onclick="copy(this)">COPY</button></div></td></tr>
+<tr><td class="link-label">Link LIVECHAT</td><td><a href="#" class="link-url">https://accounts.livechat.com</a></td><td style="text-align: right;"><div class="input-wrapper" style="justify-content: flex-end;"><input type="hidden" class="input-field" value="URL_10"><button class="btn-copy" onclick="copy(this)">COPY</button></div></td></tr>
+<tr><td class="link-label">Link CADANGAN</td><td><a href="#" class="link-url">Isi Link Di Sini</a></td><td style="text-align: right;"><div class="input-wrapper" style="justify-content: flex-end;"><input type="hidden" class="input-field" value="URL_11"><button class="btn-copy" onclick="copy(this)">COPY</button></div></td></tr>
+<tr><td class="link-label">Link CADANGAN A</td><td><a href="#" class="link-url">Isi Link Di Sini</a></td><td style="text-align: right;"><div class="input-wrapper" style="justify-content: flex-end;"><input type="hidden" class="input-field" value="URL_12"><button class="btn-copy" onclick="copy(this)">COPY</button></div></td></tr>
+<tr><td class="link-label">Link CADANGAN B</td><td><a href="#" class="link-url">Isi Link Di Sini</a></td><td style="text-align: right;"><div class="input-wrapper" style="justify-content: flex-end;"><input type="hidden" class="input-field" value="URL_13"><button class="btn-copy" onclick="copy(this)">COPY</button></div></td></tr>
+<tr><td class="link-label">Link CADANGAN C</td><td><a href="#" class="link-url">Isi Link Di Sini</a></td><td style="text-align: right;"><div class="input-wrapper" style="justify-content: flex-end;"><input type="hidden" class="input-field" value="URL_14"><button class="btn-copy" onclick="copy(this)">COPY</button></div></td></tr>
+<tr><td class="link-label">Link TERAKHIR</td><td><a href="#" class="link-url">Isi Link Di Sini</a></td><td style="text-align: right;"><div class="input-wrapper" style="justify-content: flex-end;"><input type="hidden" class="input-field" value="URL_15"><button class="btn-copy" onclick="copy(this)">COPY</button></div></td></tr>
+</table>
+</div>
+</div>
+
+<script>
+function copy(btn) {
+const input = btn.parentElement.querySelector('.input-field');
+input.select();
+input.setSelectionRange(0, 99999);
+try {
+document.execCommand('copy');
+const originalText = btn.innerText;
+btn.innerText = "OK!";
+btn.style.background = "#ffffff";
+setTimeout(() => {
+btn.innerText = originalText;
+btn.style.background = "var(--primary-glow)";
+}, 1000);
+} catch (err) {
+alert('Gagal copy otomatis!');
+}
+}
+</script>
+
+</body>
+</html>
